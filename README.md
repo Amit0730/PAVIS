@@ -27,7 +27,7 @@
   </a>
 </p>
 
-<sub><b>Showcase Repository</b> &mdash; Documentation, architecture, branding, and verified screenshots of PAVIS.<br />Private source code is not published in this repository.</sub>
+<sub><b>Full Source Repository</b> &mdash; Windows source code, unit tests, build scripts, architecture, branding, and verified screenshots of PAVIS.</sub>
 
 </div>
 
@@ -183,6 +183,46 @@ flowchart LR
 
 ---
 
+## 📂 Repository Structure
+
+| File | Purpose |
+| :--- | :--- |
+| `pavis_desktop.py` | Tkinter desktop dashboard, CLI entry point (`--cli`, `--explain`), single-instance mutex, and settings |
+| `pavis_core.py` | Bounded 2-worker scan engine, analysis rules, duplicate-scan lock, SQLite history & retention |
+| `pavis_probes.py` | Read-only PowerShell / CIM / Event Log probes, NVIDIA & LibreHardwareMonitor telemetry |
+| `pavis_native.py` | Native Win32 `ctypes` fallbacks (`GetSystemTimes`, `GlobalMemoryStatusEx`, `GetSystemPowerStatus`, `GetTickCount64`) |
+| `pavis_antivirus.py` | Isolated Microsoft Defender full-scan worker (`--av-worker`) and dashboard panel |
+| `pavis_investigation.py` | Boot-duration & CPU/RAM median + MAD baseline analyzer |
+| `pavis_guidance.py` | Plain-language troubleshooting guidance and thermal reading formatter |
+| `pavis_agent.py` | Deterministic file/process security agent (SHA-256, entropy, EICAR & script heuristics, quarantine, reversible lessons) |
+| `pavis_mesh.py` | HMAC-SHA256 authenticated loopback inter-agent mesh with replay protection & sender ACLs |
+| `shared_qwen.py` | Loopback-only (`127.0.0.1`) Qwen3-8B / Ollama client with context isolation & zero remote fallback |
+| `PavisLauncher.cs` / `PavisSetup.cs` | 64-bit C#/.NET Framework launcher (system tray icon, login balloon notice) and per-user installer |
+| `Build-PavisIcon.ps1` / `Build-PavisSetup.ps1` | Builds multi-size `pavis.ico`, `PAVIS.exe`, and `PAVIS-Setup.exe` |
+| `PavisStartup.ps1` / `Enable-PAVIS-Startup.cmd` | Current-user Startup folder and Task Scheduler sign-in automation |
+| `test_pavis_*.py` | Automated `unittest` suites (`18/18` passing) |
+
+## 🚀 Run from Source & Tests
+
+Requires **Windows 10 / 11 (64-bit)** and **Python 3.12+** with Tcl/Tk:
+
+```powershell
+# Launch desktop dashboard
+python .\pavis_desktop.py
+
+# Run full CLI scan (JSON output)
+python .\pavis_desktop.py --cli
+
+# Run CLI scan with optional local Qwen explanation
+python .\pavis_desktop.py --cli --explain
+
+# Run automated unit tests (18 tests)
+python -m unittest -v test_pavis_desktop test_pavis_antivirus test_pavis_agent
+
+# Rebuild C# launcher, icon, and installer (.NET Framework 4.x)
+.\Build-PavisSetup.ps1
+```
+
 ## ✅ Verification & Testing
 
 - **Automated Test Suite:** `18 / 18` unit tests passing (`2.2 s`) across three suites:
@@ -195,11 +235,12 @@ flowchart LR
 
 ## 📦 Downloads & Availability
 
-> **Source Code Status:** PAVIS source code is currently **private**. This repository serves strictly as a public engineering showcase with documentation, branding, and verified screenshots.
+> **Local-First Design:** All diagnostics, scan history, settings, and optional AI inference stay strictly on the local machine (`127.0.0.1`). No files or scan logs are sent to cloud services.
 
 - **Latest Release (Windows x64):** **[Download `PAVIS-v1.0.0-win64.exe` (11.04 MB)](https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe)** · [Release Notes & Checksum](https://github.com/Amit0730/PAVIS/releases/tag/v1.0.0)
 - **SHA-256:** `7F29F0B9AD4214F510FD0CC9244E5C66C9E3D80F53E243CACD7FF466AA792643`
-- **Packaging:** Standalone native executable compiled with **Nuitka 4.4.4** + **MinGW64 GCC 15.2.0** — **no Python installation required** and **no plaintext `.py`/`.ps1` source files bundled**.
+- **Packaging:** Standalone native executable compiled with **Nuitka 4.4.4** + **MinGW64 GCC 15.2.0** — **no Python installation required**.
+- **Source Code:** Full source code, build scripts, and unit tests are available right in this repository.
 - **System Requirements (Windows Build):**
   - Windows 10 / 11 (64-bit)
   - Optional: NVIDIA driver (`nvidia-smi.exe`) for GPU telemetry

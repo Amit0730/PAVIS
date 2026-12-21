@@ -1,0 +1,32 @@
+# Local runtime data & scan logs
+Reports/
+Antivirus/
+Quarantine/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.lock
+*.log
+*.jsonl
+*.tmp
+login-error.txt
+dashboard-error.txt
+mesh_secret.key
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Compiled binaries & build artifacts (published via GitHub Releases)
+*.exe
+*.zip
+build/
+dist/
+*.onefile-build/
+
+# Draft docs & OS files
+*.docx
+.DS_Store
+Thumbs.db

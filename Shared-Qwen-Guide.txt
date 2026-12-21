@@ -1,0 +1,3 @@
+Open PAVIS.exe and select Ask Qwen after a scan. Advice appears in Investigation.
+PAVIS shares only a model endpoint on 127.0.0.1:8080. It can load the existing Qwen3-8B weights on demand when no server is present.
+Verify-Qwen.cmd tests PAVIS alone and stops only the server it starts.
