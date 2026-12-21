@@ -16,8 +16,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/Amit0730/PAVIS/releases">
-    <img src="https://img.shields.io/badge/Download-GitHub_Releases_(Coming_Soon)-0284C7?style=for-the-badge&logo=github&logoColor=white" alt="Download on GitHub Releases" />
+  <a href="https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe">
+    <img src="https://img.shields.io/badge/Download-v1.0.0_(Windows_x64)-0284C7?style=for-the-badge&logo=windows&logoColor=white" alt="Download PAVIS v1.0.0 for Windows" />
+  </a>
+  <a href="https://github.com/Amit0730/PAVIS/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/Release_Notes-%26_SHA--256-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Release Notes and Checksum" />
   </a>
   <a href="https://amit0730.github.io/amit-cv/project/pavis">
     <img src="https://img.shields.io/badge/Portfolio-Case_Study-1E3A8A?style=for-the-badge&logo=googlechrome&logoColor=67E8F9" alt="Portfolio Case Study" />
@@ -194,7 +197,9 @@ flowchart LR
 
 > **Source Code Status:** PAVIS source code is currently **private**. This repository serves strictly as a public engineering showcase with documentation, branding, and verified screenshots.
 
-- **Compiled Windows Binary:** Coming soon via **[GitHub Releases](https://github.com/Amit0730/PAVIS/releases)**.
+- **Latest Release (Windows x64):** **[Download `PAVIS-v1.0.0-win64.exe` (11.04 MB)](https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe)** · [Release Notes & Checksum](https://github.com/Amit0730/PAVIS/releases/tag/v1.0.0)
+- **SHA-256:** `7F29F0B9AD4214F510FD0CC9244E5C66C9E3D80F53E243CACD7FF466AA792643`
+- **Packaging:** Standalone native executable compiled with **Nuitka 4.4.4** + **MinGW64 GCC 15.2.0** — **no Python installation required** and **no plaintext `.py`/`.ps1` source files bundled**.
 - **System Requirements (Windows Build):**
   - Windows 10 / 11 (64-bit)
   - Optional: NVIDIA driver (`nvidia-smi.exe`) for GPU telemetry
@@ -212,7 +217,7 @@ flowchart LR
   - CPU package temperature and fan RPM require Libre Hardware Monitor as an external local sensor provider.
   - Certain Windows CIM and Event Log checks depend on user session permissions and report `UNKNOWN` when blocked.
   - No custom kernel-mode antivirus driver or real-time filesystem minifilter — threat detection relies on Microsoft Defender plus the standalone deterministic file-heuristic agent module.
-  - Public compiled installer release is pending packaging into a closed-source binary.
+  - Public native Windows binary (`v1.0.0`) is available on [GitHub Releases](https://github.com/Amit0730/PAVIS/releases/tag/v1.0.0) (unsigned personal build — verify SHA-256 if Windows SmartScreen prompts).
 
 ---
 
